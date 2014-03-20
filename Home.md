@@ -82,7 +82,7 @@ If there is a cache method in a stack at the begginig or the resource modificati
 
 If cache metod is caused by the thread producing the resource modification causes, then ResourceModificationException will be thrown out 
 
-#Automatic tracking of resource dependancy
+##Automatic tracking of resource dependancy
 
 Exept the @ResourceDependency annotation in mxcache there is one more way of dependency identification and cache cleaning: automatic detection
 
@@ -106,7 +106,7 @@ public Value calculate(Key key) {
 
 In Maxifier by default  copies  dependency tracking (DependencyTracking.INSTANCE) is used for all cache. There is no need to indicate anything alternatively.
 
-#FAQ
+##FAQ
 
 Q. What this annotation can be used for?
 A. Any method that has realization and returns the value can be cached. Thus the following can not be cached:
