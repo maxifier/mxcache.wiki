@@ -1,7 +1,7 @@
 Caching is one of the easiest ways to improve program performance. The ugliest caching code usually lookes like this:  
 
 ```java
-private Map<Key, Value> cache = new THashMap<Key, Value>();
+private Map<Key, Value> cache = new HashMap<Key, Value>();
 public Value get(Key key) {
   Value v = cache.get(key);
   if (v == null) {
