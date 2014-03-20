@@ -163,16 +163,16 @@ A. The right way – is to organize the right work of  the resources so it would
 There is another way – use methods  CacheFactory.getCleaner() for cleaning
 
 ```java
-CacheFactory.getCleaner().clearCacheByClass(Class) cleans all copies cache of its class and all statistic cache of the class 
-CacheFactory.getCleaner().clearCacheByInstance(Object)cleans all caches of the transferred copy 
-CacheFactory.getCleaner().clearCacheByAnnotation(Class<Annotation>) - cleans  all caches with given annotation
+CacheFactory.getCleaner().clearCacheByClass(MyClassWithCaches.class); // cleans all copies cache of its class and all statistic cache of the class 
+CacheFactory.getCleaner().clearCacheByInstance(instanceOfClassWithCaches); // cleans all caches of the transferred copy 
+CacheFactory.getCleaner().clearCacheByAnnotation(MyAnnotation.class); // cleans  all caches with given annotation
 ```
 
 You can also clean cache on purpose  by setting the app
 
 ```java
-CacheFactory.getCleaner().clearCacheByGroup(<group name>); // cleans all caches that have the indicated group
-CacheFactory.getCleaner().clearCacheByTag(<tag name>); // cleans all caches that have the transmitted tag in its tag list.
+CacheFactory.getCleaner().clearCacheByGroup("group name"); // cleans all caches that have the indicated group
+CacheFactory.getCleaner().clearCacheByTag("tag name"); // cleans all caches that have the transmitted tag in its tag list.
 ```
 
 Example:
