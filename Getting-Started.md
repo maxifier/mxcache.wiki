@@ -10,7 +10,7 @@ public Value get(Key key) {
   }
   return v;
 }
-private Value longCalculations(key) { /* time-consuming actions */ return value; }
+private Value longCalculations(Key key) { /* time-consuming actions */ return value; }
 ```
 
 This method has an advantage – it’s simple, but it has a lot of disadvantages:
