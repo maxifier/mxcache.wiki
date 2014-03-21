@@ -1,4 +1,4 @@
-# Configure your environment
+### Configure your environment
 **If you use JetBrains IDEA**
 
 Download/build and put a plugin jar into your idea plugins directory, e.g. <path to idea>/plugins/MxCache-Idea-Plugin.jar.
