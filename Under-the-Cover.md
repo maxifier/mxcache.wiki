@@ -1,4 +1,4 @@
-See also (Building MxCache)[https://github.com/maxifier/mxcache/wiki/Building-MxCache]
+See also (Building MxCache)[http://github.com/maxifier/mxcache/wiki/Building-MxCache]
 
 Here is class diagram how it really works under the cover:
 
