@@ -1,4 +1,4 @@
-Q. What this annotation can be used for?
+Q. What @Cached annotation can be used for?
 
 A. Any method that has realization and returns the value can be cached. Thus the following can not be cached:
 - abstract method
