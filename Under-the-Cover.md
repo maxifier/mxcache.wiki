@@ -2,6 +2,8 @@ See also (Building MxCache)[http://github.com/maxifier/mxcache/wiki/Building-MxC
 
 Here is class diagram how it really works under the cover:
 
+![Class diagram](https://confluence.maxifier.com/download/attachments/16089745/MxCache-1777-7a5f4bf2-0.png?api=v2)
+
 For each cached method MxCache creates a set of objects:
 
 - One Stored<Key><Value>Cache instance per cache owner instace;
