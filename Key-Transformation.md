@@ -23,8 +23,9 @@ For example , the cache will ignore such key register :
 ```java
 @Cached 
 public Value test(@Transform(method = "toLowerCase") String x) { ... }
-Not only static methods can act as transformers. Non-static copies of the transformers will be obtained through [[mxcache_Instance_Provider]]. 
 ```
+
+Not only static methods can act as transformers. Non-static copies of the transformers will be obtained through MxCache instance provider. 
 
 ---
 Q. Is it really necessary to write all these annotations before each parameter?
