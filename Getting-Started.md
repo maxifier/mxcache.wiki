@@ -109,6 +109,7 @@ In Maxifier by default  copies  dependency tracking (DependencyTracking.INSTANCE
 ##FAQ
 
 Q. What this annotation can be used for?
+
 A. Any method that has realization and returns the value can be cached. Thus the following can not be cached:
 - abstract method
 - native method
@@ -126,11 +127,13 @@ By default cached methods are synchronized by Read-Write lock'у ( ordinary Lock
 ---
 
 Q. Can arrays be used as cache keys?
+
 A. Yes. Arrays will be compared elementwise with the help of Arrays.equals, and hash will be calculated through Arrays.hashCode
 
 ---
 
 Q. Can some parameter be ignored?
+
 A. Yes. Use the annotation @Ignore  for this parameter. Ignoring  a parameter usually says of bad design. 
 
 There are few default hashing strategies
@@ -157,7 +160,8 @@ For reference types redefinition of method equals is allowed
 
 ---
 
-Q. How to clean my cache 
+Q. How to clean my cache?
+
 A. The right way – is to organize the right work of  the resources so it would be cleaned automatically
 
 There is another way – use methods  CacheFactory.getCleaner() for cleaning
