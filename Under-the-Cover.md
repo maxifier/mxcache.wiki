@@ -208,6 +208,7 @@ Q: Isn't it too expensive from performance prospective?
 
 A: No, querying of ThreadLocal takes only a few ns in modern JVM, and I believe it's not a hige cost for such a feature as dependency tracking.
 Cleaning of Dependant Caches
+
 When MxCache wants to clear something, it first traverses all dependency tree (depth-first).
 ---
 
