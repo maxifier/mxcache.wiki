@@ -1,8 +1,10 @@
 # Configure your environment
-** If you use JetBrains IDEA **
+**If you use JetBrains IDEA**
+
 Download/build and put a plugin jar into your idea plugins directory, e.g. <path to idea>/plugins/MxCache-Idea-Plugin.jar.
 
-** If you are using maven **
+**If you are using maven**
+
 Add this to dependencies of your pom.xml:
 ```xml
 <dependency>
@@ -30,7 +32,8 @@ Add this to plugins section of your pom.xml:
 ```
 *Note:* do this either in project root pom or in any module you need an instrumentation for.
 
-** If you build your project without maven**
+**If you build your project without maven**
+
 In this case you will have to use *dynamic instrumentation mode*.
 
 ###Annotate your code
@@ -96,8 +99,6 @@ Add this to your pom.xml:
 
 And add @UseGuava annotation to your @Cached methods (*Note: @Cached is still necessary*):
 ```java
-String value = "Initial value";
-
 @Cached
 @UseGuava(expireAfterWrite = 2500 /*ms*/)
 public String getValue() {
