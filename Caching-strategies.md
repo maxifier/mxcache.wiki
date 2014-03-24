@@ -1,5 +1,54 @@
 Caching strategies determine how caches  are created, filled and cleaned.
 
+
+There are few abstraction levels in MxCache that one can use to implement own strategies. Let's go through them.
+
+###Implementing <Key><Value>Storage
+The simplest way to implement you own caching strategy is to simply extend one of <Key><Value>Storage interfaces (e.g. ObjectObjectStorage, ObjectStorage). If you are not sure which to implement, implement these two: ObjectObjectStorage and ObjectStorage - one for caches with parameters, and one for caches without it.
+
+This approach gives you less control than other methods, but it's the simplest way to implement your strategies. MxCache takes care of dependency tracking and everything else in this case.
+
+MxCache also gives you a flexibility when creating instances: you can get CacheDescriptor and CacheContext of the cache being created by just defining a constructor taking one or both of this parameters.
+
+ObjectObjectStorage<E, F> interface has very few methods: 
+
+- Object load(E) - should return stored value. Don't forget that load should return Storage.UNDEFINED constant in case of no value was saved for this key.  
+- void save(E key, F value) - should save given value.
+- void clear() - clears cache.
+- int size() - should return approximate size.
+
+**ElementLocked Variant**
+MxCache allows you to control locking of your cache manually.
+
+For doing this you should extend <Key><Value>Storage interface from another package, and implement two more methods:
+
+```java
+lock(E)
+unlock(E) 
+```
+
+**Binding It**
+Just add an annotation @UseStorage(YourStorageClassGoesHere.class);
+or 
+use mxcache.xml property "storage".
+
+###Writing Custom StorageFactory
+You can create a custom StorageFactory that will take care of creating Storage of proper type. StorageFactory allows you to control which Storage type should be created, e.g. create an instance of ObjectStorage for caches without arguments and instances of ObjectObjectStorage for caches with arguments.
+
+You can use the same CacheDescriptor and CacheContext injection via constructor. 
+
+**Binding It**
+Just specify annotation @UseStorageFactory(YouStorageFactoryClassGoesHere.class) 
+or 
+use mxcache.xml property "storage.factory".
+
+**Extending Abstract<Key><Value>Cache**
+If you need more control, you can extend your cache directly from Abstract<Key><Value>Cache. This approach allows you to alter the whole way you cache functiones.
+
+###Writing Custom CacheManager
+CacheManager is some kind of factory for caches. See StorageFactory approach for details.
+
+
 There is a standard DefaultStrategy strategy, which by default handles all caches.
 
 To use a different strategy it is neccesary to specify its class either in a special annotation @ Strategy, or in the configuration file MxCache XML Configuration:
