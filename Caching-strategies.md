@@ -183,6 +183,6 @@ Use MxCache XML Configuration. In a jar file, add a configuration file similar t
 This file will tie your strategy to all methods with your annotation.
 
 ###What if I need to initialize the strategy on my own way?
-InstanceProvider creates strategies. You can either replace it with your own implementation (recommended method), or obtain an instance via InstanceProviderImpl.getInstance() and register the already created instance strategy in it.
+InstanceProvider creates strategies. You can either replace it with your own implementation (recommended method), or obtain an instance via InstanceProviderImpl.getInstance() and register the already created strategy instance in it.
 
-The changes will affect only the newly created objects, the old ones will continue to work as before.
+The changes will affect only the newly created objects, the existing ones will continue to work as before.
