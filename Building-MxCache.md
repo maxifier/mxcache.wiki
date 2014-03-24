@@ -6,7 +6,6 @@ The project consists of the following modules:
 
 - mxcache-asm – the copy of library for bytecode ASM 3.2 manipulation with some fixes from 3.3, displaced in com.maxifier.mxcache.asm pack (it was done because different versions ASM had been incompatible)
 - mxcache-runtime – cache class essential for launching
-- mxcache-commons – base mxcache class (usually connected with on-the-fly class generation)
 - mxcache-instrumentator – instrumentator, can be launched in dynamic mode
 - mxcache-indea-plugin – plugin for IDEA, launches mxcache-instrumentator for statistic instrumentation while compilating
 - mxcache-maven-plugin –plugin for maven, launches launches mxcache-instrumentator for statistic instrumentation while compilating
