@@ -6,19 +6,19 @@ Here is class diagram how it really works under the cover:
 
 For each cached method MxCache creates a set of objects:
 
-- One Stored<Key><Value>Cache instance per cache owner instace;
-- One <Key><Value>Storage instance per cache owner instace;
-- One DependencyNode  instance per cache owner instance or per all instaces (in case of static dependency tracking);
-- One MutableStatisticsImpl instance per all instances (but in case of per-instance statistics there might be one per instance);
-- One KeyValueCalculable instance (generated code) per all instances.
+- One ```Stored<Key><Value>Cache``` instance per cache owner instace;
+- One ```<Key><Value>Storage``` instance per cache owner instace;
+- One ```DependencyNode```  instance per cache owner instance or per all instaces (in case of static dependency tracking);
+- One ```MutableStatisticsImpl``` instance per all instances (but in case of per-instance statistics there might be one per instance);
+- One ```KeyValueCalculable``` instance (generated code) per all instances.
 
 ###Generated Code
 For each cached method MxCache generates:
 
-- a single one-line class Claculatable that delegates call to original class;
+- a single one-line class ```Calculatable``` that delegates call to original class;
 - a single field that holds cache reference;
 - a single method that delegates call to cache;
-- it renames original method, say if it is called getFoo(), it will be renamed as getFoo$create$0().
+- it renames original method, say if it is called ```getFoo()```, it will be renamed as ```getFoo$create$0()```.
 
 Example. Imagine you have class like that:
 ```java
@@ -160,10 +160,10 @@ Please note that actually source code of your class is not altered - the modific
 
 All the source code listed above is obtained by decompilation of resulting bytecode.
 Actually MxCache contains a lot of generated code. There's a Calculable, Cache, Storage, etc. class for any combination of reference and primitive types, e.g.
-- ObjectObjectCache;
-- IntObjectCache;
-- ObjectLongCache;
-- FloatDoubleCache.
+- ```ObjectObjectCache```;
+- ```IntObjectCache```;
+- ```ObjectLongCache```;
+- ```FloatDoubleCache```.
 
 All such classes are generated from template with Generate class.
 
@@ -180,11 +180,11 @@ When it gets a list of locks it wants to lock at once, it traverses the list and
 This mechanism may lead to starvation, but I believe that starvation is better than deadlocks.
 
 ###Resources & Dependency-Tracking
-Each cache holds a reference to DependencyNode that contains all the information about dependencies between caches. Cached method A is considered dependent on cache B if cached method A has ever called cached method B.
+Each cache holds a reference to ```DependencyNode``` that contains all the information about dependencies between caches. Cached method A is considered dependent on cache B if cached method A has ever called cached method B.
 
-Each DependencyNode contains a list of caches that belong to it (usually only one, in this case a special SingletonDependencyNode implementation is used), and a list of references to DependencyNodes of dependent caches.
+Each ```DependencyNode``` contains a list of caches that belong to it (usually only one, in this case a special ```SingletonDependencyNode``` implementation is used), and a list of references to ```DependencyNodes``` of dependent caches.
 
-When a cached method enters stack, it puts a notice of that to a special ThreadLocal, and remembers, who was on the top before. DependencyTracker class takes care of it:
+When a cached method enters stack, it puts a notice of that to a special ```ThreadLocal```, and remembers, who was on the top before. ```DependencyTracker``` class takes care of it:
 
 ```java
 DependencyNode callerNode = DependencyTracker.track(getDependencyNode());
@@ -199,11 +199,11 @@ DependencyTracker also marks the node that was on the top before as dependant no
 
 Resource holds read-write lock inside.
 
-When someone calls Resource.readStart, the resource checks who is on the top, and marks this one as dependant.
+When someone calls ```Resource.readStart()```, the resource checks who is on the top, and marks this one as dependant.
 
-When someone calls Resource.writeEnd, MxCache collects the list of dependent caches, locks it, releases Resource lock and then clears all dependent nodes.
+When someone calls ```Resource.writeEnd()```, MxCache collects the list of dependent caches, locks it, releases Resource lock and then clears all dependent nodes.
 
-Resource.clearDependentCaches() first locks write lock, and then does the same thing like writeEnd().
+```Resource.clearDependentCaches()``` first locks write lock, and then does the same thing like ```writeEnd()```.
 
 ---
 Q: Isn't it too expensive from performance prospective? 
@@ -217,16 +217,16 @@ When MxCache wants to clear something, it first traverses all dependency tree (d
 After acquiring the whole list, it locks it at once (see Locking Procedure). When all locks are aquired, MxCache tries to acquire list again, and proceeds with cleaning only if the list hasn't changed. If the list is changed, it  releases any locks held and starts everything from scratch.
 
 ###Resource Views
-When MxCache traverses dependency tree and finds a ResourceView, it first checks that corresponding method return value has changed and proceeds with the subtree of the node only if it has really changed.
+When MxCache traverses dependency tree and finds a ```ResourceView```, it first checks that corresponding method return value has changed and proceeds with the subtree of the node only if it has really changed.
 
-This logic is incapsulated in a special type of DependencyNodes: ViewableMultiple<ValueType>DependencyNode and ViewableSingleton<Type>DependencyNode where Type is return type of cached method.
+This logic is incapsulated in a special type of ```DependencyNodes```: ```ViewableMultiple<ValueType>DependencyNode``` and ```ViewableSingleton<Type>DependencyNode``` where Type is return type of cached method.
 
 ###Complex Keys
 With MxCache you can use complex keys, i.e. methods that has more than one arguments.
 
-In this case all arguments are wrapped into Tuple. A separate Tuple implementation will be generated for each argument type combination, all Objects are erased to Object. 
+In this case all arguments are wrapped into ```Tuple```. A separate ```Tuple``` implementation will be generated for each argument type combination, all Objects are erased to Object. 
 
-TupleGenerator generates tuple class for each generic tuple type. Here is an example of generated tuple class:
+```TupleGenerator``` generates tuple class for each generic tuple type. Here is an example of generated tuple class:
 
 ```java
 class Tuple$II extends Tuple {
@@ -303,6 +303,6 @@ Please note that actually source code for tuple classes is never generated - the
 All the source code listed is obtained by decompilation of resulting bytecode.
 
 ###Wrapping of Primitive Strategies & Transformations
-With MxCache you can use a strategy that supports only Object/Object variant even for primitive caches (i.e. if your strategy extends ObjectObjectStorage, you can still use it even if your method look like "long getSomething(int key)").
+With MxCache you can use a strategy that supports only Object/Object variant even for primitive caches (i.e. if your strategy extends ```ObjectObjectStorage```, you can still use it even if your method look like ```long getSomething(int key)```).
 
 It is done by wrapping your cache with cache instance that wraps arguments. The same approach is used for transforming of keys and values: a wrapper is generated that calls specified methods.
