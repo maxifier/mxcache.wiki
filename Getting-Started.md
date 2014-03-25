@@ -37,7 +37,7 @@ Add this to plugins section of your pom.xml:
 In this case you will have to use *dynamic instrumentation mode*.
 
 ###Annotate your code
-Add @Cached annotation to methods that you want to apply caching for.
+Add ```@Cached``` annotation to methods that you want to apply caching for.
 Cached methods are subject for the following limitations:
 - They should have implementation. I.e. they should not be native or abstract (note: all interface methods are effectively abstract).
 - They should return a value of any type, void methods are not allowed to be cached.
