@@ -66,16 +66,16 @@ This code will output "Initial value" five times.
 Usually you will need to clean your caches somehow.
 There is a plenty of ways to do this manually:
 ```java
-CacheFactory.getCleaner().clearCacheByClass(MyClassWithCaches.class); // cleans all copies cache of its class and all statistic cache of the class 
-CacheFactory.getCleaner().clearCacheByInstance(instanceOfClassWithCaches); // cleans all caches of the transferred copy 
-CacheFactory.getCleaner().clearCacheByAnnotation(MyAnnotation.class); // cleans  all caches with given annotation
+MxCache.getCleaner().clearCacheByClass(MyClassWithCaches.class); // cleans all copies cache of its class and all statistic cache of the class 
+MxCache.getCleaner().clearCacheByInstance(instanceOfClassWithCaches); // cleans all caches of the transferred copy 
+MxCache.getCleaner().clearCacheByAnnotation(MyAnnotation.class); // cleans  all caches with given annotation
 ```
 
 You can also clean caches selectively (in this case you will have to add "group" or "tags" attribute to @Cached annotation on some of your methods):
 ```java
-CacheFactory.getCleaner().clearCacheByGroup("group name"); // cleans all caches that have the indicated group
-CacheFactory.getCleaner().clearCacheByTag("tag name"); // cleans all caches with given tag in its tag list.
-CacheFactory.getCleaner().clearInstanceByTag(instanceOfClassWithCaches, "tag name"); // cleans all caches of the instance with given tag in its tag list.
+MxCache.getCleaner().clearCacheByGroup("group name"); // cleans all caches that have the indicated group
+MxCache.getCleaner().clearCacheByTag("tag name"); // cleans all caches with given tag in its tag list.
+MxCache.getCleaner().clearInstanceByTag(instanceOfClassWithCaches, "tag name"); // cleans all caches of the instance with given tag in its tag list.
 ```
 
 You may also want to use [automatic dependency tracking](https://github.com/maxifier/mxcache/wiki/Overview).
