@@ -54,19 +54,19 @@ Q. How to clean my cache?
 
 A. The right way – is to organize the right work of  the resources so it would be cleaned automatically
 
-There is another way – use methods  CacheFactory.getCleaner() for cleaning
+There is another way – use methods  MxCache.getCleaner() for cleaning
 
 ```java
-CacheFactory.getCleaner().clearCacheByClass(MyClassWithCaches.class); // cleans all copies cache of its class and all statistic cache of the class 
-CacheFactory.getCleaner().clearCacheByInstance(instanceOfClassWithCaches); // cleans all caches of the transferred copy 
-CacheFactory.getCleaner().clearCacheByAnnotation(MyAnnotation.class); // cleans  all caches with given annotation
+MxCache.getCleaner().clearCacheByClass(MyClassWithCaches.class); // cleans all copies cache of its class and all statistic cache of the class 
+MxCache.getCleaner().clearCacheByInstance(instanceOfClassWithCaches); // cleans all caches of the transferred copy 
+MxCache.getCleaner().clearCacheByAnnotation(MyAnnotation.class); // cleans  all caches with given annotation
 ```
 
 You can also clean cache on purpose  by setting the app
 
 ```java
-CacheFactory.getCleaner().clearCacheByGroup("group name"); // cleans all caches that have the indicated group
-CacheFactory.getCleaner().clearCacheByTag("tag name"); // cleans all caches that have the transmitted tag in its tag list.
+MxCache.getCleaner().clearCacheByGroup("group name"); // cleans all caches that have the indicated group
+MxCache.getCleaner().clearCacheByTag("tag name"); // cleans all caches that have the transmitted tag in its tag list.
 ```
 
 Example:
@@ -77,7 +77,7 @@ public Value someMethod(Key key) {
 }
   
 statement.executeUpdate("DELETE FROM someTable WHERE dt < '2012-04-03'");
-CacheFactory.getCleaner().clearCacheByTag("ClearWhenDBUpdated.someTable");
+MxCache.getCleaner().clearCacheByTag("ClearWhenDBUpdated.someTable");
 ```
 
 More correct variant that prevents dirty read:
@@ -147,7 +147,7 @@ public class Test {
       }
     });
     System.out.println(get()); // it will output "initial value" again as cache is not affected by MxCache.withoutCache, the saved value remains the same
-    CacheFactory.getCleaner().clearCacheByClass(Test.class);
+    MxCache.getCleaner().clearCacheByClass(Test.class);
     System.out.println(get()); // now it will output "new value" as previous line clears the cache
   }
 }
