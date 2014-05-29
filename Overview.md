@@ -40,6 +40,8 @@ The idea is similar to that of EJB container, which adds the code after the rout
 - If the value is not found in cache, it would be calculated by invoking the method generated at step 4. 
 Resources
 
+Read [this article](https://github.com/maxifier/mxcache/wiki/Under-the-Cover) for details.
+
 ##Resources
 "Resource" is any external data which can affect calculated value (f.e. fields of some class and/or  DB tables). Resources serve for cache cleaning: the values, saved in cache, are depended on the resource’s data so changes in the resources must be resulted in its cleaning.
 
