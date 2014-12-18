@@ -17,7 +17,7 @@ Interceptors give you to additional extension points:
 ### Example
 Wrapping all caches in a soft reference (Enhancer from CGLIB is used):
 ``` java 
-class SoftDispatcher<T> implements Dispatcher {
+    class SoftDispatcher<T> implements Dispatcher {
         RegistryEntry<T> descriptor;
         CacheContext cacheContext;
         T instance;
