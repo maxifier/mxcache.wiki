@@ -69,10 +69,15 @@ Congratulations, now all your caches will be cleared on OOM.
 ### FAQ
 
 Q. What is performance overhead of interceptors?
+
 A. An empty interceptor has almost zero overhead. 
 
+
 Q. In which thread will the interceptor be invoked?
+
 A. 'registerCache' is invoken in a thread in which the class that holds the cache is initialized for the first time.
 
+
 Q. Why throwing an exception has no effect?
+
 A. It's the policy MxCache uses. As interceptors are called only when corresponding cache is initialized,  throwing an exception may have an unpredicted effect. For example, 'registerCache' may be called from static initialization section of your class. If an exception from interceptor will be thrown, there's no way for your application to continue work because the class will never be loaded by JVM. That's why all exceptions are ignored. (Yes, it's a bad thing, but it's the best we can do to keep you application running).
