@@ -1,6 +1,6 @@
 ###Why?
 
-Sometimes you need to avoid saving keys in the cache directly, f.e. instead of  DB entity primary keys  or  weak-reference must be saved.
+Sometimes you need to avoid saving keys in the cache directly, f.e. you want to use primary key as a cache key instead of DB entity.
 
 ###How? 
 
