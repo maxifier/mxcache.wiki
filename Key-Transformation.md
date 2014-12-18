@@ -1,6 +1,6 @@
 ###Why?
 
-Sometimes you need to avoid saving keys in the cache directly, f.e. you want to use primary key as a cache key instead of DB entity.
+Sometimes you need to avoid saving keys in the cache directly, f.e. you want to use primary key as a cache key instead of DB entity, but you still need the object itself to calculate the value.
 
 ###How? 
 
