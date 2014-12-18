@@ -45,7 +45,7 @@ public class Main {
 }
 ```
 
-MxCache will generate something like the following:
+MxCache will generate something like the following (this code was obtained by decompiling mxcache-instrumented class and beautifying the result):
 ```java
 import com.maxifier.mxcache.CacheFactory;
 import com.maxifier.mxcache.caches.Cache;
