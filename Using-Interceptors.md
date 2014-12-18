@@ -3,6 +3,7 @@
 'Cach provider interceptors' allow you to override MxCache default behavior during cache instantiation in a more flexible way than with caching strategy (see [Caching Strategy](https://github.com/maxifier/mxcache/wiki/Caching-strategies) article).
 
 Interceptors give you to additional extension points:
+
 1. Overriding 'registerCache' allows you to replace CacheDescriptor. With that you can, for example...
 - ...replace or wrap calculation of cache values (e.g. add logging on each calculation of cache value);
 - ...add or remove new tags or groups to cache;
