@@ -5,14 +5,14 @@
 Interceptors give you to additional extension points:
 
 1. Overriding 'registerCache' allows you to replace CacheDescriptor. With that you can, for example...
-- ...replace or wrap calculation of cache values (e.g. add logging on each calculation of cache value);
-- ...add or remove new tags or groups to cache;
-- ...alter cache strategy, and many more.
+-- ...replace or wrap calculation of cache values (e.g. add logging on each calculation of cache value);
+-- ...add or remove new tags or groups to cache;
+-- ...alter cache strategy, and many more.
 
 2. Overriding 'createCache' allows you to wrap or replace the cache instance created by MxCache. For example, you can...
-- ...wrap all caches in a soft reference;
-- ...create your own cache implementation;
-- ...wrap all or some caches and dynamically disable caching without writing your own strategy.
+-- ...wrap all caches in a soft reference;
+-- ...create your own cache implementation;
+-- ...wrap all or some caches and dynamically disable caching without writing your own strategy.
 
 ### Example
 Wrapping all caches in a soft reference (Enhancer from CGLIB is used):
