@@ -64,7 +64,7 @@ To install your interceptor use
 MxCache.intercept(new SoftCacheProviderInterceptor());
 ```
 
-Congratulations, now all your caches will be cleared on OOM.
+Congratulations, now all your caches will be cleared before OOM.
 
 ### FAQ
 
@@ -72,11 +72,13 @@ Q. What is performance overhead of interceptors?
 
 A. An empty interceptor has almost zero overhead. 
 
+---
 
 Q. In which thread will the interceptor be invoked?
 
 A. 'registerCache' is invoken in a thread in which the class that holds the cache is initialized for the first time.
 
+---
 
 Q. Why throwing an exception has no effect?
 
