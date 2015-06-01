@@ -26,6 +26,14 @@ Q. Can some parameter be ignored?
 
 A. Yes. Use the annotation @Ignore  for this parameter. Ignoring  a parameter usually says of bad design. 
 
+---
+
+Q. What if I am not satisfied with standart keys hashCode and equals? (I want the cache to ignore case of String-keys)
+
+A. With the @HashingStrategy annotation for each parameter of cache method, it can be used you strategy of hashing and Trove. These strategies must inherit from the corresponding class  TXxxHashingStrategy, where Xxx – is the name of primitive type or Object.
+
+For reference types redefinition of method equals is allowed
+
 There are few default hashing strategies
 
 - TObjectIdentityHashingStrategy – compares objects to referential equality;
@@ -40,13 +48,6 @@ Value cached(
   @IdentityHashing int[][] key2) // this key will be compared for referential equality
 ```
 
----
-
-Q. What if I am not satisfied with standart keys hashCode and equals? (I want the cache to ignore case of String-keys)
-
-A. With the @HashingStrategy annotation for each parameter of cache method, it can be used you strategy of hashing and Trove. These strategies must inherit from the corresponding class  TXxxHashingStrategy, where Xxx – is the name of primitive type or Object.
-
-For reference types redefinition of method equals is allowed
 
 ---
 
