@@ -10,7 +10,7 @@ Annotate the method (either cached or not)
 @UseProxy(class.factories.Proxy.class)
 ```
 
-For cached methods proxy factory class can be specified in [[mxcache.xml]] through  use.proxy parameter.
+For cached methods proxy factory class can be specified in [mxcache.xml](https://github.com/maxifier/mxcache/wiki/XML-configuration) through  use.proxy parameter.
 
 ###Standard types of proxy
 Mxcache has a standard factory proxy WeakProxyFactory. It creates a proxy containing weak (weak) reference to the calculated element. If by the time of invoking the method the proxy reference is lost, the object will be restored by calling the original method.
