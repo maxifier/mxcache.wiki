@@ -31,11 +31,11 @@ Not only static methods can act as transformers. Non-static copies of the transf
 Q. Is it really necessary to write all these annotations before each parameter?
 ---
 
-Long annotation @Transform can be replaced by a simple user annotation.
+Long annotation `@Transform` can be replaced by a simple user annotation.
 
-To do this, create your own data, and put out @Transform in front.
+To do this, create your own data, and put out `@Transform` in front.
 
-Now this short annotation stands for the long @Transform annotation that you annotated it with.
+Now this short annotation stands for the long `@Transform` annotation that you annotated it with.
 
 Example:
 ```java
@@ -61,17 +61,17 @@ public Value method(@LongTransform Key1 k1,
                     @LongTransform Key3 k3);
 ```
 
-Your annotation must be visible at runtime! Ensure that it has proper @Retention (RetentionPolicy.RUNTIME)!!!
+Your annotation must be visible at runtime! Ensure that it has proper `@Retention (RetentionPolicy.RUNTIME)`!!!
 
 ###Standard annotations
 
 In mxcache there is a standard set of transforming annotations:
 
-- @Ignore - makes mxcache ignore options when searching in the cache.
-Custom strategies must be adapted to work with @ WeakKey and @ SoftKey annotations!
+- `@Ignore` - makes mxcache ignore options when searching in the cache.
+Custom strategies must be adapted to work with `@WeakKey` and `@SoftKey` annotations!
 
-- @WeakKey -  makes mxcache use Weak-references to store keys.
-- @SoftKey -  makes mxcache use Soft-references to store keys.
+- `@WeakKey` -  makes mxcache use Weak-references to store keys.
+- `@SoftKey` -  makes mxcache use Soft-references to store keys.
 **Note:** the later two works properly with standard caching strategies. Third-party strategies may require a modification in order to support it.
 
 ###More examples
@@ -96,7 +96,7 @@ String representation of id will be used as a key
 public String findEntity(@Transform(owner = Long.class, method = "toString") long id); 
 ```
 
-Method  Key getKey(SomeObject) will be as the transformer:
+Method `Key getKey(SomeObject)` will be as the transformer:
 
 ```java
 class X { 
