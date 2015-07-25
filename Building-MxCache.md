@@ -1,5 +1,5 @@
 ##Compilation
-Some errors can occur during MxCache compilation in IDEA if the plugin is turned on. It is recommended to comment @Cached annotation in классах CachedAbstract, CachedInterface, CachedVoid и CachedNative classes (Notice! Do not remove @Cached in these classes - tests start to fail when run by maven)
+Some errors can occur during MxCache compilation in IDEA if the plugin is turned on. It is recommended to comment `@Cached` annotation in классах `CachedAbstract`, `CachedInterface`, `CachedVoid` и `CachedNative` classes (Notice! Do not remove `@Cached` in these classes - tests start to fail when run by maven)
 
 ##Project structure
 The project consists of the following modules:
