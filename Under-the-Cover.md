@@ -172,12 +172,7 @@ There are two distinct types of caches and storages in MxCache:
 - simple that hold a lock for the whole cache;
 - element-locked caches that can lock a single element and not entire cache.
 
-When cache is being cleaned, MxCache first locks all caches, clears them all, end then unlocks it.
-
-###Locking Procedure
-MxCache uses the following locking procedure to avoid deadlocks:
-When it gets a list of locks it wants to lock at once, it traverses the list and tries to lock each element. If lock on a single element doesn't succeed, it unlocks everything that was locked so far and starts with this element again.
-This mechanism may lead to starvation, but I believe that starvation is better than deadlocks.
+When cache is being cleaned, MxCache walks over the dependency graph and marks the necessary caches as 'dirty'. The 'dirty' cache would be cleaned immediately if the lock of this cache is not occupied. If the lock is held by someone, the cache will be invalidated right before the lock is released.
 
 ###Resources & Dependency-Tracking
 Each cache holds a reference to ```DependencyNode``` that contains all the information about dependencies between caches. Cached method A is considered dependent on cache B if cached method A has ever called cached method B.
