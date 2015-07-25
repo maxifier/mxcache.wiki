@@ -6,7 +6,7 @@ Sometimes you need to avoid saving keys in the cache directly, f.e. you want to 
 
 In this case MxCache  support key transformation.
 
-Annotate key argument with a special annotation in addition to @Cached:
+Annotate key argument with a special annotation in addition to `@Cached`:
 
 ```java
 @Transform(owner = class.that.contains.transforming.Method.class, method = "methodName")
